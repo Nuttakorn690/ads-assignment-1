@@ -10,7 +10,7 @@ def get_student_params(student_id: str) -> dict[str, int]:
 
     Do NOT modify this function. The autograder uses the same formula
     with the student_id from student.json to verify your witnesses.
-    """
+    """ 
     cleaned = str(student_id).strip()
     digest = int(hashlib.sha256(cleaned.encode("utf-8")).hexdigest(), 16)
     return {
@@ -27,100 +27,58 @@ def get_student_params(student_id: str) -> dict[str, int]:
         "d3": 2 + ((digest >> 28) % 5) * 2,
     }
 
-
-# ==============================================================================
-# Part 2A: Tight Big-O Classification of Code Snippets (1 Point)
-# ==============================================================================
-# Analyze the worst-case time complexity of each snippet below as a function of n.
-# Allowed answers (choose the tightest Big-O from the 7 fundamental classes):
-#   "O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n^2)", "O(n^3)", "O(2^n)"
-#
-# snippet_1:
-#     total = 0
-#     for i in range(n):
-#         for j in range(200):
-#             total += i + j
-#
-# snippet_2:
-#     k = 1
-#     steps = 0
-#     while k < n:
-#         k *= 3
-#         steps += 1
-#
-# snippet_3:
-#     total = 0
-#     for i in range(n):
-#         m = n
-#         while m > 1:
-#             total += 1
-#             m //= 2
-#
-# snippet_4:
-#     total = 0
-#     for i in range(n):
-#         for j in range(i, n, 2):
-#             total += 1
-#
-# snippet_5:
-#     total = 0
-#     for i in range(n):
-#         for j in range(i, n):
-#             for k in range(j, n):
-#                 total += 1
-
-
 def snippet_complexities() -> dict[str, str]:
     """Return a dict mapping 'snippet_1'..'snippet_5' to their tight Big-O class."""
-    # TODO (Commit 2): Replace each empty string with the tightest Big-O class
+
     return {
-        "snippet_1": "",
-        "snippet_2": "",
-        "snippet_3": "",
-        "snippet_4": "",
-        "snippet_5": "",
-    }
-
-
-# ==============================================================================
-# Part 2B: Formal Asymptotic Witness Proofs — Personalized to Your Student ID (1 Point)
-# ==============================================================================
-# Run `python theory.py` AFTER updating student.json to see YOUR exact equations!
-# There are infinitely many valid witnesses; the autograder checks the formal
-# inequalities mathematically for all integers n >= n0.
+        "snippet_1": "O(n)",
+        "snippet_2": "O(log n)",
+        "snippet_3": "O(n log n)",
+        "snippet_4": "O(n log n)",
+        "snippet_5": "O(n^3)",
+        }
 
 
 def big_o_witness() -> tuple[float, int]:
-    """Return (c, n0) proving t_O(n) = a1*n^2 + b1*n + d1 is in O(n^2).
-
-    Requirements:
-      - c > 0 and n0 >= 0 (n0 is an integer)
-      - 0 <= t_O(n) <= c * n^2 for ALL integers n >= n0
-    """
-    # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_O(n)
-    return (0, 0)
+    """Return (c, n0) proving t_O(n) = a1*n^2 + b1*n + d1 is in O(n^2)."""
+    
+    a1, b1, d1 = ... 
+    n0 = 1
+    c = float(max(0, a1) + max(0, b1) + max(0, d1))
+    return (c, n0)
 
 
 def big_omega_witness() -> tuple[float, int]:
-    """Return (c, n0) proving t_Omega(n) = a2*n^3 - b2*n^2 is in Omega(n^3).
-
-    Requirements:
-      - c > 0 and n0 >= 0 (n0 is an integer)
-      - t_Omega(n) >= c * n^3 for ALL integers n >= n0
-    """
-    # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_Omega(n)
-    return (0, 0)
+    """Return (c, n0) proving t_Omega(n) = a2*n^3 - b2*n^2 is in Omega(n^3)."""
+    
+    a2, b2 = ...  
+    c = float(a2) / 2.0
+    if a2 - c > 0:
+        import math
+        n0 = max(1, math.ceil(b2 / (a2 - c))) if b2 > 0 else 1
+    else:
+        n0 = 1
+    return (c, n0)
 
 
 def big_theta_witness() -> tuple[float, float, int]:
-    """Return (c1, c2, n0) proving t_Theta(n) = a3*n^2 - b3*n + d3 is in Theta(n^2).
+    """Return (c1, c2, n0) proving t_Theta(n) = a3*n^2 - b3*n + d3 is in Theta(n^2)."""
+    
+    a3, b3, d3 = ...  
+    c1 = float(max(0, a3) + max(0, d3))
+    c2 = float(a3) / 2.0
 
-    Requirements:
-      - c1 > 0, c2 > 0, and n0 >= 0 (n0 is an integer)
-      - c2 * n^2 <= t_Theta(n) <= c1 * n^2 for ALL integers n >= n0
-    """
-    # TODO (Commit 2): Return a valid (c1, c2, n0) for YOUR personalized t_Theta(n)
-    return (0, 0, 0)
+    
+    n0 = 1
+    while n0 < 100000:
+        lhs = (a3 - c2) * (n0 ** 2) - b3 * n0 + d3
+        next_lhs = (a3 - c2) * ((n0 + 1) ** 2) - b3 * (n0 + 1) + d3
+        if lhs >= 0 and next_lhs >= lhs:
+            break
+        n0 += 1
+
+    return (c1, c2, n0)
+
 
 
 def _print_personalized_equations() -> None:
