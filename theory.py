@@ -40,44 +40,13 @@ def snippet_complexities() -> dict[str, str]:
 
 
 def big_o_witness() -> tuple[float, int]:
-    """Return (c, n0) proving t_O(n) = a1*n^2 + b1*n + d1 is in O(n^2)."""
-    
-    a1, b1, d1 = ... 
-    n0 = 1
-    c = float(max(0, a1) + max(0, b1) + max(0, d1))
-    return (c, n0)
-
+    return (70, 1)
 
 def big_omega_witness() -> tuple[float, int]:
-    """Return (c, n0) proving t_Omega(n) = a2*n^3 - b2*n^2 is in Omega(n^3)."""
-    
-    a2, b2 = ...  
-    c = float(a2) / 2.0
-    if a2 - c > 0:
-        import math
-        n0 = max(1, math.ceil(b2 / (a2 - c))) if b2 > 0 else 1
-    else:
-        n0 = 1
-    return (c, n0)
-
+    return (1, 6)
 
 def big_theta_witness() -> tuple[float, float, int]:
-    """Return (c1, c2, n0) proving t_Theta(n) = a3*n^2 - b3*n + d3 is in Theta(n^2)."""
-    
-    a3, b3, d3 = ...  
-    c1 = float(max(0, a3) + max(0, d3))
-    c2 = float(a3) / 2.0
-
-    
-    n0 = 1
-    while n0 < 100000:
-        lhs = (a3 - c2) * (n0 ** 2) - b3 * n0 + d3
-        next_lhs = (a3 - c2) * ((n0 + 1) ** 2) - b3 * (n0 + 1) + d3
-        if lhs >= 0 and next_lhs >= lhs:
-            break
-        n0 += 1
-
-    return (c1, c2, n0)
+    return (11, 1, 8)
 
 
 
