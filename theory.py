@@ -34,7 +34,7 @@ def snippet_complexities() -> dict[str, str]:
         "snippet_1": "O(n)",
         "snippet_2": "O(log n)",
         "snippet_3": "O(n log n)",
-        "snippet_4": "O(n log n)",
+        "snippet_4": "O(n^2)",
         "snippet_5": "O(n^3)",
         }
 
